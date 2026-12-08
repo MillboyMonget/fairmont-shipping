@@ -186,3 +186,10 @@ label.btn { flex-direction: row; font-size: 14px; }
 .toast { background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: 360px; transition: opacity .4s, transform .4s; border-left: 4px solid #6b6f78; }
 .toast.ok { border-left-color: #2ecc71; } .toast.warn { border-left-color: #ffc542; } .toast.bad { border-left-color: #ff5a5a; }
 .toast.out { opacity: 0; transform: translateY(8px); }
+
+/* Shipping label */
+.label_body { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+.label_opts { display: flex; flex-direction: column; gap: 14px; }
+.label_opts .check { margin-top: 0; }
+.label_frame { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 8px; background: #e9eaed; }
+@media (max-width: 760px) { .label_body { grid-template-columns: 1fr; } .label_frame { height: 520px; } }

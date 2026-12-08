@@ -313,6 +313,7 @@
           '<td class="muted nowrap">' + ago(s.updatedAt) + "</td>" +
           '<td class="actions nowrap">' +
             '<button class="btn btn_small btn_primary" data-act="update" title="Post a tracking update"><i class="fa fa-map-marker"></i> Update</button>' +
+            '<button class="icon_btn" data-act="label" title="Print shipping label"><i class="fa fa-print"></i></button>' +
             '<button class="icon_btn" data-act="copy" title="Copy tracking link"><i class="fa fa-link"></i></button>' +
             '<button class="icon_btn" data-act="edit" title="Edit"><i class="fa fa-pencil"></i></button>' +
             '<button class="icon_btn danger" data-act="delete" title="Delete"><i class="fa fa-trash"></i></button>' +
@@ -326,6 +327,7 @@
         if (!s) return;
         if (b.dataset.act === "edit") openShipment(id);
         if (b.dataset.act === "update") openQuickUpdate(id);
+        if (b.dataset.act === "label") openLabel(id);
         if (b.dataset.act === "copy") copy(trackingUrl(s.trackingNumber), "Tracking link copied");
         if (b.dataset.act === "delete") confirmDelete(s);
       });
@@ -396,6 +398,43 @@
     s.updatedAt = new Date().toISOString();
   }
 
+  // ---------- shipping label ----------
+  var LABEL_KEY = "fsc_admin_label_v1";
+  function openLabel(id) {
+    var s = find(id);
+    if (!s) return;
+    if (!window.FSCLabel || !window.JsBarcode || !window.qrcode) { toast("Label tools didn't load. Refresh the page and try again.", "bad"); return; }
+    var pref = {};
+    try { pref = JSON.parse(localStorage.getItem(LABEL_KEY) || "{}"); } catch (e) { pref = {}; }
+    var pieces = Math.max(1, parseInt(s.pieces, 10) || 1);
+    var sizeOpts = Object.keys(FSCLabel.SIZES).map(function (k) {
+      return '<option value="' + k + '"' + (k === (pref.size || "4x6") ? " selected" : "") + ">" + esc(FSCLabel.SIZES[k].label) + "</option>";
+    }).join("");
+    var m = openModal('<div class="label_modal"><div class="modal_head"><div><h2>Shipping label</h2><p class="muted mono">' + esc(s.trackingNumber) + " · " + esc(s.receiverName || "") + '</p></div><button class="icon_btn" data-close><i class="fa fa-times"></i></button></div>' +
+      '<div class="modal_body label_body"><div class="label_opts">' +
+        '<label>Label size<select id="lblSize">' + sizeOpts + "</select></label>" +
+        (pieces > 1 ? '<label class="check"><input type="checkbox" id="lblPieces"' + (pref.perPiece !== false ? " checked" : "") + "> One label per piece (" + pieces + " labels)</label>" : "") +
+        '<label>Handling note <small class="muted">(optional)</small><input id="lblNote" maxlength="40" placeholder="e.g. FRAGILE · THIS WAY UP"></label>' +
+        '<p class="muted small">Check the receiver\'s address and phone in the shipment before printing. In the print window, set scale to 100% / "Actual size" and turn off headers and footers.</p>' +
+      '</div><iframe id="lblFrame" class="label_frame" title="Label preview"></iframe></div>' +
+      '<div class="modal_foot"><button type="button" class="btn btn_light" data-close>Close</button><button type="button" class="btn btn_primary" id="lblPrint"><i class="fa fa-print"></i> Print</button></div></div>', true);
+    function opts(preview) {
+      return { size: $("#lblSize", m).value, perPiece: $("#lblPieces", m) ? $("#lblPieces", m).checked : false,
+               note: $("#lblNote", m).value.trim(), trackingUrl: trackingUrl(s.trackingNumber), preview: preview };
+    }
+    function draw() { $("#lblFrame", m).srcdoc = FSCLabel.build(s, S.site, opts(true)); }
+    ["#lblSize", "#lblPieces"].forEach(function (sel) { if ($(sel, m)) $(sel, m).addEventListener("change", draw); });
+    $("#lblNote", m).addEventListener("input", draw);
+    $("#lblPrint", m).addEventListener("click", function () {
+      var o = opts(false);
+      try { localStorage.setItem(LABEL_KEY, JSON.stringify({ size: o.size, perPiece: o.perPiece })); } catch (e) {}
+      var f = $("#lblFrame", m);
+      f.onload = function () { f.onload = null; setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); }, 250); };
+      f.srcdoc = FSCLabel.build(s, S.site, o);
+    });
+    draw();
+  }
+
   // ---------- shipment editor ----------
   var FIELDS = {
     shipment: [
@@ -447,7 +486,7 @@
         "</div>" +
         '<p class="auth_error" id="shipErr" role="alert"></p>' +
       "</div>" +
-      '<div class="modal_foot">' + (isNew ? "" : '<button type="button" class="btn btn_link danger" id="delShip"><i class="fa fa-trash"></i> Delete</button>') +
+      '<div class="modal_foot">' + (isNew ? "" : '<button type="button" class="btn btn_link danger" id="delShip"><i class="fa fa-trash"></i> Delete</button><button type="button" class="btn btn_light" id="labelShip"><i class="fa fa-print"></i> Print label</button>') +
       '<span class="grow"></span><button type="button" class="btn btn_light" data-close>Cancel</button><button class="btn btn_primary">' + (isNew ? "Create shipment" : "Save changes") + "</button></div>" +
       "</form>", true);
 
@@ -469,6 +508,7 @@
 
     $("#regen", m).addEventListener("click", function () { $("[name=trackingNumber]", m).value = D.newTrackingNumber(S.site.trackingPrefix || "FSC"); });
     if ($("#copyLink", m)) $("#copyLink", m).addEventListener("click", function () { copy(trackingUrl(s.trackingNumber), "Tracking link copied"); });
+    if ($("#labelShip", m)) $("#labelShip", m).addEventListener("click", function () { openLabel(existing.id); });
     if ($("#delShip", m)) $("#delShip", m).addEventListener("click", function () { confirmDelete(existing); });
     $("#evAdd", m).addEventListener("click", function () {
       var st = $("#evStatus", m).value, loc = $("#evLocation", m).value;
