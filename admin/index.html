@@ -1,1 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin | Fairmont Shipping Corporation</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Sign in / first-time setup -->
+    <main id="auth" class="auth" hidden>
+        <form id="authForm" class="auth_card" autocomplete="off">
+            <img src="../img/logo.png" alt="Fairmont Shipping Corporation" class="auth_logo">
+            <h1 id="authTitle">Admin sign in</h1>
+            <p id="authIntro" class="muted">Enter the admin password to manage shipments and the website.</p>
+            <label>Password
+                <input type="password" id="authPw" required autocomplete="current-password">
+            </label>
+            <label id="authPw2Wrap" hidden>Confirm password
+                <input type="password" id="authPw2" autocomplete="new-password">
+            </label>
+            <p id="authError" class="auth_error" role="alert"></p>
+            <button type="submit" class="btn btn_primary btn_block" id="authBtn">Sign in</button>
+            <a href="../index.html" class="auth_back"><i class="fa fa-arrow-left"></i> Back to website</a>
+        </form>
+    </main>
 
+    <!-- Dashboard app -->
+    <div id="app" class="app" hidden>
+        <aside class="sidebar">
+            <a class="brand" href="#dashboard"><img src="../img/footer_logo.png" alt="Fairmont Shipping Corporation"></a>
+            <nav id="nav">
+                <a href="#dashboard" data-view="dashboard"><i class="fa fa-th-large"></i> Dashboard</a>
+                <a href="#shipments" data-view="shipments"><i class="fa fa-cubes"></i> Shipments</a>
+                <a href="#website" data-view="website"><i class="fa fa-globe"></i> Website</a>
+                <a href="#publish" data-view="publish"><i class="fa fa-cloud-upload"></i> Publish <span id="pendingDot" class="pending_dot" hidden></span></a>
+                <a href="#account" data-view="account"><i class="fa fa-user-circle"></i> Account</a>
+            </nav>
+            <div class="sidebar_foot">
+                <a href="../index.html" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> View website</a>
+                <a href="#" id="logoutBtn"><i class="fa fa-sign-out"></i> Sign out</a>
+            </div>
+        </aside>
+        <div class="main">
+            <div id="pendingBar" class="pending_bar" hidden>
+                <span><i class="fa fa-exclamation-circle"></i> You have changes that are not live on the website yet.</span>
+                <a href="#publish" class="btn btn_small btn_light">Publish now</a>
+            </div>
+            <div id="view" class="view"></div>
+        </div>
+    </div>
+
+    <dialog id="modal" class="modal"></dialog>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <noscript><p style="padding:40px;text-align:center">The admin dashboard needs JavaScript enabled.</p></noscript>
+
+    <script src="../js/fsc-crypto.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
