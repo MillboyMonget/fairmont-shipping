@@ -1,0 +1,97 @@
+/* Fairmont Shipping Corporation — additions on top of the template styles */
+:root { --fsc-accent: #ff5e13; --fsc-dark: #1F1F1F; --fsc-muted: #7f7f7f; --fsc-line: #ececec; --fsc-ok: #1a9e5c; --fsc-warn: #d93636; }
+
+.header-area .logo img, .contact_location .logo img, .footer_logo img { height: 40px; width: auto; }
+
+/* Hero quick-track */
+.hero_track_form { display: flex; max-width: 560px; margin: 28px auto 22px; background: #fff; border-radius: 6px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.hero_track_form input { flex: 1; border: 0; padding: 0 18px; font-size: 16px; min-width: 0; color: var(--fsc-dark); outline: none; background: transparent; }
+.hero_track_form .boxed-btn3 { border: 0; cursor: pointer; padding: 14px 34px; }
+.slider_area .hero_services_btn { color: #fff !important; border-color: #fff !important; }
+.slider_area .hero_services_btn:hover { border-color: var(--fsc-accent) !important; background: var(--fsc-accent); }
+@media (max-width: 575px) { .hero_track_form .boxed-btn3 { padding: 12px 18px; } }
+
+/* Header search is now a tracking lookup */
+.custom_search_pop .serch_form { margin: 0; }
+
+/* Tracking page */
+.fsc_track_area { padding: 90px 0 110px; background: #f7f7f7; }
+.fsc_track_box { background: #fff; border-radius: 10px; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.06); text-align: center; }
+.fsc_track_box h3 { font-size: 28px; font-weight: 600; color: var(--fsc-dark); margin-bottom: 10px; }
+.fsc_track_box p { margin-bottom: 26px; }
+.fsc_track_form { display: flex; gap: 10px; }
+.fsc_track_form input { flex: 1; min-width: 0; height: 56px; border: 1px solid #e1e1e1; border-radius: 6px; padding: 0 20px; font-size: 17px; letter-spacing: .5px; text-transform: uppercase; color: var(--fsc-dark); }
+.fsc_track_form input::placeholder { text-transform: none; letter-spacing: 0; }
+.fsc_track_form input:focus { outline: none; border-color: var(--fsc-accent); box-shadow: 0 0 0 3px rgba(255,94,19,.15); }
+.fsc_track_form .boxed-btn3 { border: 0; cursor: pointer; white-space: nowrap; }
+@media (max-width: 575px) { .fsc_track_box { padding: 28px 20px; } .fsc_track_form { flex-direction: column; } }
+
+#trackResult:not(:empty) { margin-top: 30px; }
+.fsc_track_loading { text-align: center; color: var(--fsc-muted); padding: 20px; }
+.fsc_track_loading span { display: inline-block; width: 18px; height: 18px; border: 2px solid #ddd; border-top-color: var(--fsc-accent); border-radius: 50%; animation: fscspin .8s linear infinite; vertical-align: -4px; margin-right: 8px; }
+@keyframes fscspin { to { transform: rotate(360deg); } }
+.fsc_track_msg { background: #fff; border-radius: 10px; padding: 26px 30px; border-left: 4px solid var(--fsc-warn); box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+.fsc_track_msg h4 { font-size: 19px; margin-bottom: 6px; }
+.fsc_track_msg p { margin: 0; }
+
+.fsc_track_card { background: #fff; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.06); overflow: hidden; }
+.fsc_track_card .k { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--fsc-muted); margin-bottom: 2px; }
+.fsc_track_head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 32px; border-bottom: 1px solid var(--fsc-line); flex-wrap: wrap; }
+.fsc_track_head h3 { font-size: 24px; margin: 0; letter-spacing: .5px; color: var(--fsc-dark); }
+.fsc_badge { display: inline-block; padding: 7px 16px; border-radius: 30px; font-size: 14px; font-weight: 600; }
+.fsc_badge.is-moving { background: #fff1ea; color: #c84300; }
+.fsc_badge.is-delivered { background: #e6f6ee; color: var(--fsc-ok); }
+.fsc_badge.is-alert { background: #fdecec; color: var(--fsc-warn); }
+
+.fsc_route { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 18px; align-items: center; padding: 22px 32px; background: #fafafa; border-bottom: 1px solid var(--fsc-line); }
+.fsc_route strong { color: var(--fsc-dark); font-size: 17px; font-weight: 600; }
+.fsc_route .arrow { color: var(--fsc-accent); font-size: 22px; }
+.fsc_route .eta { padding-left: 22px; border-left: 1px solid var(--fsc-line); }
+@media (max-width: 767px) { .fsc_route { grid-template-columns: 1fr auto 1fr; } .fsc_route .eta { grid-column: 1 / -1; border: 0; padding: 0; } }
+
+.fsc_stepper { list-style: none; display: flex; margin: 0; padding: 30px 32px 26px; counter-reset: s; }
+.fsc_stepper li { flex: 1; text-align: center; position: relative; color: #aaa; font-size: 13px; }
+.fsc_stepper li::before { content: ""; position: absolute; top: 17px; left: -50%; width: 100%; height: 3px; background: #e6e6e6; z-index: 0; }
+.fsc_stepper li:first-child::before { display: none; }
+.fsc_stepper li.done::before, .fsc_stepper li.current::before { background: var(--fsc-accent); }
+.fsc_stepper .dot { vertical-align: top; position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 3px solid #e6e6e6; font-weight: 600; color: #aaa; margin-bottom: 8px; }
+.fsc_stepper .lbl { display: block; line-height: 1.3; }
+.fsc_stepper li.done .dot { background: var(--fsc-accent); border-color: var(--fsc-accent); color: #fff; }
+.fsc_stepper li.done, .fsc_stepper li.current { color: var(--fsc-dark); font-weight: 500; }
+.fsc_stepper li.current .dot { border-color: var(--fsc-accent); color: var(--fsc-accent); box-shadow: 0 0 0 5px rgba(255,94,19,.15); }
+.fsc_stepper li.current.alert .dot { border-color: var(--fsc-warn); color: var(--fsc-warn); box-shadow: 0 0 0 5px rgba(217,54,54,.15); }
+@media (max-width: 575px) { .fsc_stepper { padding: 24px 10px; } .fsc_stepper .lbl { font-size: 11px; } .fsc_stepper .dot { width: 30px; height: 30px; } .fsc_stepper li::before { top: 14px; } }
+
+.fsc_track_cols { display: grid; grid-template-columns: 1fr 1.25fr; border-top: 1px solid var(--fsc-line); }
+.fsc_track_cols section { padding: 26px 32px; }
+.fsc_track_cols section + section { border-left: 1px solid var(--fsc-line); }
+.fsc_track_cols h4 { font-size: 17px; font-weight: 600; margin-bottom: 18px; color: var(--fsc-dark); }
+@media (max-width: 767px) { .fsc_track_cols { grid-template-columns: 1fr; } .fsc_track_cols section + section { border-left: 0; border-top: 1px solid var(--fsc-line); } }
+.fsc_details { margin: 0; }
+.fsc_details div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--fsc-line); }
+.fsc_details dt { font-weight: 400; color: var(--fsc-muted); }
+.fsc_details dd { margin: 0; color: var(--fsc-dark); font-weight: 500; text-align: right; }
+
+.fsc_timeline { list-style: none; margin: 0; padding: 0; }
+.fsc_timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; position: relative; padding-bottom: 20px; }
+.fsc_timeline li .what { position: relative; padding-left: 22px; border-left: 2px solid var(--fsc-line); padding-bottom: 2px; }
+.fsc_timeline li .what::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #cfcfcf; }
+.fsc_timeline li.latest .what::before { background: var(--fsc-accent); box-shadow: 0 0 0 4px rgba(255,94,19,.18); }
+.fsc_timeline li.latest.is-delivered .what::before { background: var(--fsc-ok); box-shadow: 0 0 0 4px rgba(26,158,92,.18); }
+.fsc_timeline li.latest.is-alert .what::before { background: var(--fsc-warn); box-shadow: 0 0 0 4px rgba(217,54,54,.18); }
+.fsc_timeline .when { color: var(--fsc-dark); font-size: 14px; font-weight: 500; text-align: right; }
+.fsc_timeline .when small { display: block; color: var(--fsc-muted); font-weight: 400; }
+.fsc_timeline strong { display: block; color: var(--fsc-dark); font-weight: 600; }
+.fsc_timeline .where { display: block; font-size: 14px; color: var(--fsc-muted); }
+.fsc_timeline p { margin: 4px 0 0; font-size: 14px; }
+.fsc_timeline li.empty { display: block; color: var(--fsc-muted); }
+@media (max-width: 575px) { .fsc_timeline li { grid-template-columns: 78px 1fr; gap: 10px; } }
+
+.fsc_track_foot { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; border-top: 1px solid var(--fsc-line); background: #fafafa; font-size: 14px; color: var(--fsc-muted); flex-wrap: wrap; gap: 10px; }
+.fsc_track_foot .boxed-btn3-line { padding: 8px 20px; font-size: 14px; cursor: pointer; background: transparent; }
+
+@media print {
+  header, .bradcam_area, .fsc_track_box, .contact_location, footer, .fsc_track_foot button, #fsc-announcement, #scrollUp { display: none !important; }
+  .fsc_track_area { padding: 0; background: #fff; }
+  .fsc_track_card { box-shadow: none; border: 1px solid #ddd; }
+}
