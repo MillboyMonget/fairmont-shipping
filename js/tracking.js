@@ -57,7 +57,7 @@
     var alert = FSCData.stepOf(s.status) === -1;
 
     var stepper = steps.map(function (label, i) {
-      var cls = i < step ? "done" : i === step ? (alert ? "current alert" : (s.status === "Delivered" ? "done" : "current")) : "";
+      var cls = i < step ? "done" : i === step ? (alert ? "current is-hold" : (s.status === "Delivered" ? "done" : "current")) : "";
       return '<li class="' + cls + '"><span class="dot">' + (i < step || s.status === "Delivered" ? "&#10003;" : i + 1) + "</span><span class=\"lbl\">" + (alert && i === step ? esc(s.status) : label) + "</span></li>";
     }).join("");
 

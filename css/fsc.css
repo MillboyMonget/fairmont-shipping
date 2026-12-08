@@ -59,7 +59,7 @@
 .fsc_stepper li.done .dot { background: var(--fsc-accent); border-color: var(--fsc-accent); color: #fff; }
 .fsc_stepper li.done, .fsc_stepper li.current { color: var(--fsc-dark); font-weight: 500; }
 .fsc_stepper li.current .dot { border-color: var(--fsc-accent); color: var(--fsc-accent); box-shadow: 0 0 0 5px rgba(255,94,19,.15); }
-.fsc_stepper li.current.alert .dot { border-color: var(--fsc-warn); color: var(--fsc-warn); box-shadow: 0 0 0 5px rgba(217,54,54,.15); }
+.fsc_stepper li.current.is-hold .dot { border-color: var(--fsc-warn); color: var(--fsc-warn); box-shadow: 0 0 0 5px rgba(217,54,54,.15); }
 @media (max-width: 575px) { .fsc_stepper { padding: 24px 10px; } .fsc_stepper .lbl { font-size: 11px; } .fsc_stepper .dot { width: 30px; height: 30px; } .fsc_stepper li::before { top: 14px; } }
 
 .fsc_track_cols { display: grid; grid-template-columns: 1fr 1.25fr; border-top: 1px solid var(--fsc-line); }
