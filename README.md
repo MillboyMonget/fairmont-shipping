@@ -59,4 +59,4 @@ The contact form tries the first option available:
 
 ## Licence
 
-The site design is based on a Colorlib template licensed under CC BY 3.0. The "Template by Colorlib" credit in the footer must stay unless you buy a licence from Colorlib.
+The site design is based on a Colorlib template (CC BY 3.0). The footer credit has been removed at the owner's request. Keeping it removed requires an attribution-removal licence from Colorlib.
