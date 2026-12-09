@@ -15,7 +15,9 @@
 
     document.querySelectorAll("[data-site]").forEach(function (el) {
       var v = site[el.getAttribute("data-site")];
-      if (v !== undefined && v !== null && String(v).trim() !== "") el.textContent = v;
+      if (v === undefined || v === null) return;
+      // data-site-empty: an empty setting clears the text (e.g. no "+" after a number)
+      if (String(v).trim() !== "" || el.hasAttribute("data-site-empty")) el.textContent = v;
     });
 
     document.querySelectorAll("[data-site-href]").forEach(function (el) {

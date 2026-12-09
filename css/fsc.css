@@ -135,3 +135,10 @@
 .fsc_faq_cta p { margin-bottom: 24px; color: #cfcfcf !important; }
 .fsc_faq_cta .boxed-btn3, .fsc_faq_cta .boxed-btn3-line { margin: 6px; }
 .fsc_faq_cta .boxed-btn3-line { color: #fff !important; border-color: #fff !important; }
+
+/* Footer facts strip */
+.footer_facts { padding-bottom: 40px; margin-bottom: 50px; border-bottom: 1px solid #ececec; }
+.footer_fact { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.footer_fact .fa { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,94,19,.12); color: #ff5e13; display: grid; place-items: center; font-size: 19px; flex: 0 0 46px; }
+.footer_fact b { display: block; color: #1F1F1F; font-size: 16px; font-weight: 500; }
+.footer_fact span { color: #8f8f8f; font-size: 14px; }

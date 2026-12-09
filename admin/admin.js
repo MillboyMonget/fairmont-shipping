@@ -560,18 +560,30 @@
   var SITE_FIELDS = [
     ["Company", [["companyName", "Company name"], ["heroKicker", "Homepage small heading"], ["heroTitle", "Homepage main heading"], ["announcement", "Announcement bar (leave empty to hide)", "textarea"]]],
     ["Contact details", [["email", "Main email", "email"], ["supportEmail", "Support email", "email"], ["phone", "Phone"], ["hours", "Opening hours"], ["address", "Address"], ["city", "Address caption (e.g. Head Office)"]]],
+    ["Homepage numbers", [
+      ["stat1Value", "Number 1", "number"], ["stat1Suffix", "After number 1 (e.g. +)"], ["stat1Label", "Label 1", "text", "span2"],
+      ["stat2Value", "Number 2", "number"], ["stat2Suffix", "After number 2"], ["stat2Label", "Label 2", "text", "span2"],
+      ["stat3Value", "Number 3", "number"], ["stat3Suffix", "After number 3"], ["stat3Label", "Label 3", "text", "span2"],
+      ["stat4Value", "Number 4", "number"], ["stat4Suffix", "After number 4"], ["stat4Label", "Label 4", "text", "span2"]]],
     ["Social media", [["facebook", "Facebook URL", "url"], ["twitter", "Twitter / X URL", "url"], ["instagram", "Instagram URL", "url"], ["linkedin", "LinkedIn URL", "url"], ["youtube", "YouTube URL", "url"]]],
     ["Advanced", [["siteUrl", "Website address for labels & tracking links (e.g. https://fairmontshipping.com)", "url"], ["trackingPrefix", "Tracking number prefix"], ["formEndpoint", "Contact form service URL (e.g. Formspree) — optional", "url"]]]
   ];
+  // What the website shows when a setting has never been saved
+  var SITE_DEFAULTS = {
+    stat1Value: "42", stat1Suffix: "+", stat1Label: "Countries Covered",
+    stat2Value: "97", stat2Suffix: "+", stat2Label: "Business Success",
+    stat3Value: "2342", stat3Suffix: "", stat3Label: "Happy Clients",
+    stat4Value: "3245", stat4Suffix: "", stat4Label: "Business Done"
+  };
   function renderWebsite() {
     $("#view").innerHTML =
       '<header class="view_head"><div><h1>Website</h1><p class="muted">These details appear across every page of the website.</p></div></header>' +
       '<form id="siteForm" class="panel pad_lg">' + SITE_FIELDS.map(function (g) {
         return '<h3 class="section_title">' + g[0] + '</h3><div class="form_grid">' + g[1].map(function (d) {
-          var v = S.site[d[0]] == null ? "" : S.site[d[0]];
+          var v = S.site[d[0]] == null ? (SITE_DEFAULTS[d[0]] == null ? "" : SITE_DEFAULTS[d[0]]) : S.site[d[0]];
           return d[2] === "textarea"
             ? '<label class="span2">' + d[1] + '<textarea name="' + d[0] + '" rows="2">' + esc(v) + "</textarea></label>"
-            : "<label>" + d[1] + '<input type="' + (d[2] || "text") + '" name="' + d[0] + '" value="' + esc(v) + '"></label>';
+            : "<label" + (d[3] === "span2" ? ' class="span2"' : "") + ">" + d[1] + '<input type="' + (d[2] || "text") + '" name="' + d[0] + '" value="' + esc(v) + '"' + (d[2] === "number" ? ' min="0" step="1"' : "") + "></label>";
         }).join("") + "</div>";
       }).join("") +
       '<p class="muted small">Website address: leave it empty to use the address this admin is opened on. Set it once your own domain is live, so label QR codes and copied tracking links always point there.</p>' +
