@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/themes/smoothness/jquery-ui.css">
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/fsc.css?v=20261208b">
+    <link rel="stylesheet" href="css/fsc.css?v=20261209a">
     <!-- <link rel="stylesheet" href="css/responsive.css"> -->
 </head>
 
@@ -60,7 +60,7 @@
                                 </div>
 
                                 <div class="book_btn d-none d-lg-block">
-                                    <a class="boxed-btn3-line" href="contact.html">Get Free Quote</a>
+                                    <a class="boxed-btn3-line" href="index.html#quote">Get Free Quote</a>
                                 </div>
                             </div>
                         </div>
@@ -82,22 +82,11 @@
                                 <div class="main-menu  d-none d-lg-block">
                                     <nav>
                                         <ul id="navigation">
-                                            <li><a  href="index.html">home</a></li>
-                                            <li><a  href="service.html">Services</a></li>
+                                            <li><a href="index.html">Home</a></li>
+                                            <li><a href="service.html">Services</a></li>
                                             <li><a href="tracking.html">Tracking</a></li>
-                                            <li><a href="about.html">about</a></li>
-                                            <li><a href="#">pages <i class="ti-angle-down"></i></a>
-                                                <ul class="submenu">
-                                                    <li><a href="service_details.html">service details</a></li>
-                                                    <li><a href="elements.html">elements</a></li>
-                                                </ul>
-                                            </li>
-                                            <li><a href="#">blog <i class="ti-angle-down"></i></a>
-                                                <ul class="submenu">
-                                                    <li><a href="blog.html">blog</a></li>
-                                                    <li><a href="single-blog.html">single-blog</a></li>
-                                                </ul>
-                                            </li>
+                                            <li><a href="about.html">About</a></li>
+                                            <li><a href="faq.html">FAQ</a></li>
                                             <li><a href="contact.html">Contact</a></li>
                                         </ul>
                                     </nav>
@@ -208,13 +197,12 @@
                                 Services
                             </h3>
                             <ul>
-                                <li><a href="#">Air Transportation</a></li>
-                                <li><a href="#">Ocean Freight</a></li>
-                                <li><a href="#">Ocean Cargo</a></li>
-                                <li><a href="#">Logistics</a></li>
-                                <li><a href="#">Warehouse Moving</a></li>
+                                <li><a href="service_details.html#ocean">Ocean Freight</a></li>
+                                <li><a href="service_details.html#air">Air Freight</a></li>
+                                <li><a href="service_details.html#land">Land Transport</a></li>
+                                <li><a href="service_details.html#customs">Customs Clearance</a></li>
+                                <li><a href="service_details.html#warehousing">Warehousing</a></li>
                             </ul>
-
                         </div>
                     </div>
                     <div class="col-xl-2 col-md-6 col-lg-2">
@@ -223,38 +211,36 @@
                                 Company
                             </h3>
                             <ul>
-                                <li><a href="#">About</a></li>
-                                <li><a href="#">News</a></li>
-                                <li><a href="#"> Testimonials</a></li>
-                                <li><a href="#"> Why Us?</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="service.html">Services</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                                <li><a href="contact.html">Contact</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-xl-3 col-md-6 col-lg-3">
                         <div class="footer_widget">
                             <h3 class="footer_title">
-                                Industries
+                                Contact
                             </h3>
-                            <ul>
-                                <li><a href="#">Chemicals</a></li>
-                                <li><a href="#">Automotive</a></li>
-                                <li><a href="#"> Consumer Goods</a></li>
-                                <li><a href="#">Life Science</a></li>
-                                <li><a href="#">Foreign Trade</a></li>
+                            <ul class="footer_contact">
+                                <li><i class="fa fa-map-marker"></i> <span data-site="address">14 Harbour Road, Tema, Ghana</span></li>
+                                <li><a href="tel:+15550102030" data-site-href="tel:phone"><i class="fa fa-phone"></i> <span data-site="phone">+1 (555) 010-2030</span></a></li>
+                                <li><a href="mailto:info@fairmontshipping.com" data-site-href="mailto:email"><i class="fa fa-envelope"></i> <span data-site="email">info@fairmontshipping.com</span></a></li>
+                                <li><i class="fa fa-clock-o"></i> <span data-site="hours">Mon to Sat, 8am to 6pm</span></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-xl-4 col-md-6 col-lg-4">
                         <div class="footer_widget">
                             <h3 class="footer_title">
-                                Subscribe
+                                Track a Shipment
                             </h3>
-                            <form action="#" class="newsletter_form">
-                                <input type="text" placeholder="Enter your mail">
-                                <button type="submit">Subscribe</button>
+                            <form action="tracking.html" method="get" class="newsletter_form">
+                                <input type="text" name="id" placeholder="Enter your tracking number" aria-label="Tracking number" required>
+                                <button type="submit">Track</button>
                             </form>
-                            <p class="newsletter_text">Esteem spirit temper too say adieus who direct esteem esteems
-                                luckily.</p>
+                            <p class="newsletter_text">Enter the tracking number from your receipt to see where your shipment is.</p>
                         </div>
                     </div>
                 </div>
@@ -312,16 +298,16 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> <span
 
 
     <!--contact js-->
-    <script src="js/contact.js?v=20261208b"></script>
+    <script src="js/contact.js?v=20261209a"></script>
     <script src="js/jquery.ajaxchimp.min.js"></script>
     <script src="js/jquery.form.js"></script>
     <script src="js/jquery.validate.min.js"></script>
     <script src="js/mail-script.js"></script>
 
 
-    <script src="js/site.js?v=20261208b"></script>
-    <script src="js/fsc-crypto.js?v=20261208b"></script>
-    <script src="js/tracking.js?v=20261208b"></script>
+    <script src="js/site.js?v=20261209a"></script>
+    <script src="js/fsc-crypto.js?v=20261209a"></script>
+    <script src="js/tracking.js?v=20261209a"></script>
 
 
     <script src="js/main.js"></script>
