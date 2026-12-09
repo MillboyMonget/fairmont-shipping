@@ -193,3 +193,4 @@ label.btn { flex-direction: row; font-size: 14px; }
 .label_opts .check { margin-top: 0; }
 .label_frame { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 8px; background: #e9eaed; }
 @media (max-width: 760px) { .label_body { grid-template-columns: 1fr; } .label_frame { height: 520px; } }
+.qr_target { word-break: break-all; color: var(--ink); font-size: 12px; }

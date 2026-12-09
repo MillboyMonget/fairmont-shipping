@@ -50,7 +50,14 @@
   function uid() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); }
   function badgeClass(st) { return st === "Delivered" ? "ok" : D.stepOf(st) === -1 ? "bad" : st === "Order Created" ? "idle" : "go"; }
   function badge(st) { return '<span class="badge ' + badgeClass(st) + '">' + esc(st) + "</span>"; }
-  function trackingUrl(num) { return new URL("../tracking.html?id=" + encodeURIComponent(num), location.href).href; }
+  // Base address of the public website. Uses the "Website address" setting when set
+  // (so labels point to your real domain wherever you print from), else this site.
+  function siteBase() {
+    var u = (S.site.siteUrl || "").trim();
+    if (/^https?:\/\/[^\s\/]+/i.test(u)) return u.replace(/\/*$/, "/");
+    return new URL("../", location.href).href;
+  }
+  function trackingUrl(num) { return new URL("tracking.html?id=" + encodeURIComponent(num), siteBase()).href; }
   function options(list, sel) { return list.map(function (o) { return "<option" + (o === sel ? " selected" : "") + ">" + esc(o) + "</option>"; }).join(""); }
 
   function toast(msg, kind) {
@@ -415,6 +422,7 @@
         '<label>Label size<select id="lblSize">' + sizeOpts + "</select></label>" +
         (pieces > 1 ? '<label class="check"><input type="checkbox" id="lblPieces"' + (pref.perPiece !== false ? " checked" : "") + "> One label per piece (" + pieces + " labels)</label>" : "") +
         '<label>Handling note <small class="muted">(optional)</small><input id="lblNote" maxlength="40" placeholder="e.g. FRAGILE · THIS WAY UP"></label>' +
+        '<p class="muted small">QR code opens:<br><span class="mono qr_target">' + esc(trackingUrl(s.trackingNumber)) + "</span></p>" +
         '<p class="muted small">Check the receiver\'s address and phone in the shipment before printing. In the print window, set scale to 100% / "Actual size" and turn off headers and footers.</p>' +
       '</div><iframe id="lblFrame" class="label_frame" title="Label preview"></iframe></div>' +
       '<div class="modal_foot"><button type="button" class="btn btn_light" data-close>Close</button><button type="button" class="btn btn_primary" id="lblPrint"><i class="fa fa-print"></i> Print</button></div></div>', true);
@@ -553,7 +561,7 @@
     ["Company", [["companyName", "Company name"], ["heroKicker", "Homepage small heading"], ["heroTitle", "Homepage main heading"], ["announcement", "Announcement bar (leave empty to hide)", "textarea"]]],
     ["Contact details", [["email", "Main email", "email"], ["supportEmail", "Support email", "email"], ["phone", "Phone"], ["hours", "Opening hours"], ["address", "Address"], ["city", "Address caption (e.g. Head Office)"]]],
     ["Social media", [["facebook", "Facebook URL", "url"], ["twitter", "Twitter / X URL", "url"], ["instagram", "Instagram URL", "url"], ["linkedin", "LinkedIn URL", "url"], ["youtube", "YouTube URL", "url"]]],
-    ["Advanced", [["trackingPrefix", "Tracking number prefix"], ["formEndpoint", "Contact form service URL (e.g. Formspree) — optional", "url"]]]
+    ["Advanced", [["siteUrl", "Website address for labels & tracking links (e.g. https://fairmontshipping.com)", "url"], ["trackingPrefix", "Tracking number prefix"], ["formEndpoint", "Contact form service URL (e.g. Formspree) — optional", "url"]]]
   ];
   function renderWebsite() {
     $("#view").innerHTML =
@@ -566,6 +574,7 @@
             : "<label>" + d[1] + '<input type="' + (d[2] || "text") + '" name="' + d[0] + '" value="' + esc(v) + '"></label>';
         }).join("") + "</div>";
       }).join("") +
+      '<p class="muted small">Website address: leave it empty to use the address this admin is opened on. Set it once your own domain is live, so label QR codes and copied tracking links always point there.</p>' +
       '<p class="muted small">Leave a social link empty to hide that icon. Without a contact form service, the contact form opens the visitor\'s email app (on PHP hosting, contact_process.php is used).</p>' +
       '<div class="form_actions"><button class="btn btn_primary"><i class="fa fa-check"></i> Save settings</button></div></form>';
     $("#siteForm").addEventListener("submit", function (e) {
@@ -573,6 +582,11 @@
       var f = Object.fromEntries(new FormData(this));
       Object.keys(f).forEach(function (k) { S.site[k] = f[k].trim(); });
       S.site.trackingPrefix = D.normalize(S.site.trackingPrefix) || "FSC";
+      if (S.site.siteUrl && !/^https?:\/\/[^\s\/]+/i.test(S.site.siteUrl)) {
+        toast("Website address must start with https:// (e.g. https://fairmontshipping.com)", "bad");
+        $("[name=siteUrl]").focus(); return;
+      }
+      if (S.site.siteUrl) S.site.siteUrl = S.site.siteUrl.replace(/\/*$/, "");
       changed("site");
       toast("Settings saved — publish to update the website", "ok");
     });
